@@ -1,13 +1,41 @@
 # Mesa Redonda — Trabalho Backend PUCPR
 
+![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.0-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![JWT](https://img.shields.io/badge/Auth-JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+
 Backend da liga de board games (noite de jogo + fila de música). Spring Boot 4 / Kotlin, JPA + H2, JWT.
+
+Trabalho final da disciplina de Back-End da PUCPR. O domínio é meu: catálogo de jogos, noites de jogo com *draft* de jogos e placar, e uma sala de música em que os membros votam nas faixas da fila. A API é documentada no Swagger e tem filtros dinâmicos por query param.
 
 **Equipe:** Lucas Brascher.
 
 ## Vídeo
 
-[Link do YouTube entra aqui antes da entrega.
-](https://youtu.be/j5Fc3lggD7s)
+[Apresentação no YouTube](https://youtu.be/j5Fc3lggD7s)
+
+## Modelo de dados
+
+As 11 entidades do domínio (usuários, roles e login vieram da aula):
+
+```mermaid
+erDiagram
+    BoardGame }o--o{ Tag : "tags"
+    GameNight ||--o{ NightGame : "draft"
+    BoardGame ||--o{ NightGame : ""
+    GameNight ||--o{ NightRegistration : "inscrições"
+    Member ||--o{ NightRegistration : ""
+    GameNight ||--o{ ScoreEntry : "placar"
+    Member ||--o{ ScoreEntry : ""
+    BoardGame ||--o{ ScoreEntry : ""
+    GameNight ||--o| MusicRoom : "sala"
+    MusicRoom ||--o{ QueueEntry : "fila"
+    Track ||--o{ QueueEntry : ""
+    Member ||--o{ QueueEntry : "pediu"
+    QueueEntry ||--o{ Vote : ""
+    Member ||--o{ Vote : ""
+```
 
 
 ## Base
