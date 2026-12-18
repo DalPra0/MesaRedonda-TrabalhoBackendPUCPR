@@ -26,7 +26,7 @@ class TrackController(val service: TrackService) {
         @RequestParam artist: String? = null,
         @RequestParam title: String? = null,
         @RequestParam sort: String? = null,
-        @Parameter(hidden = true) @RequestParam filters: Map<String, String> = emptyMap(),
+        @Parameter(description = "Filtro dinâmico: JSON com campo.operador e valor. Operadores: eq, ne, gt, gte, lt, lte, like", example = "{\"durationSeconds.lte\":\"240\",\"artist.like\":\"ana\"}") @RequestParam filters: Map<String, String> = emptyMap(),
     ) = service.search(artist, title, sort, filters)
         .map { TrackResponse(it) }
         .let { ResponseEntity.ok(it) }

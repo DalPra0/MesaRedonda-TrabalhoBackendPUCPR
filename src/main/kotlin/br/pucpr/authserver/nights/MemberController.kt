@@ -26,7 +26,7 @@ class MemberController(val service: MemberService) {
     fun list(
         @RequestParam name: String? = null,
         @RequestParam sort: String? = null,
-        @Parameter(hidden = true) @RequestParam filters: Map<String, String> = emptyMap(),
+        @Parameter(description = "Filtro dinâmico: JSON com campo.operador e valor. Operadores: eq, ne, gt, gte, lt, lte, like", example = "{\"seasonPoints.gte\":\"10\"}") @RequestParam filters: Map<String, String> = emptyMap(),
     ) = service.search(name, sort, filters)
         .map { MemberResponse(it) }
         .let { ResponseEntity.ok(it) }

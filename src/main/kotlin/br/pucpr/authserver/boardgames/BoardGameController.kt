@@ -32,7 +32,7 @@ class BoardGameController(val service: BoardGameService) {
         @RequestParam maxDuration: Int? = null,
         @RequestParam weight: Int? = null,
         @RequestParam sort: String? = null,
-        @Parameter(hidden = true) @RequestParam filters: Map<String, String> = emptyMap(),
+        @Parameter(description = "Filtro dinâmico: JSON com campo.operador e valor. Operadores: eq, ne, gt, gte, lt, lte, like", example = "{\"durationMinutes.lte\":\"60\",\"weight.gte\":\"2\"}") @RequestParam filters: Map<String, String> = emptyMap(),
     ) = service.search(tag, minPlayers, maxPlayers, name, sort, maxDuration, weight, filters)
         .map { BoardGameResponse(it) }
         .let { ResponseEntity.ok(it) }

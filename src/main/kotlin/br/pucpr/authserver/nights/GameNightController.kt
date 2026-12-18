@@ -35,7 +35,7 @@ class GameNightController(val service: GameNightService) {
         @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) from: Instant? = null,
         @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) to: Instant? = null,
         @RequestParam sort: String? = null,
-        @Parameter(hidden = true) @RequestParam filters: Map<String, String> = emptyMap(),
+        @Parameter(description = "Filtro dinâmico: JSON com campo.operador e valor. Operadores: eq, ne, gt, gte, lt, lte, like", example = "{\"status.ne\":\"CANCELLED\",\"title.like\":\"liga\"}") @RequestParam filters: Map<String, String> = emptyMap(),
     ) = service.search(status, from, to, sort, filters)
         .map { GameNightResponse(it) }
         .let { ResponseEntity.ok(it) }

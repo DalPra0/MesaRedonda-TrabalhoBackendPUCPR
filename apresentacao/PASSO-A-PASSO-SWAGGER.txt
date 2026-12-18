@@ -1,0 +1,138 @@
+1) LOGIN
+user-controller > POST /users/login
+
+{"email":"admin@authserver.com","password":"admin"}
+
+2) AUTHORIZE
+Copiar o token da resposta, clicar em Authorize e colar so o token.
+
+3) CRIAR JOGOS
+board-game-controller > POST /board-games
+
+{"name":"Termo","minPlayers":1,"maxPlayers":4,"durationMinutes":30,"weight":3,"description":"joguinho de acertar palavra"}
+
+{"name":"Codenames","minPlayers":2,"maxPlayers":8,"durationMinutes":15,"weight":1}
+
+{"name":"Azul","minPlayers":2,"maxPlayers":4,"durationMinutes":40,"weight":2}
+
+4) TAGS
+tag-controller > GET /tags
+
+5) TAG NO JOGO
+POST /board-games/{gameId}/tags/{tagId}
+
+gameId: 1
+tagId: 3
+
+6) FILTRO E ORDENACAO
+GET /board-games
+
+tag: coop
+
+minPlayers: 2
+sort: durationMinutes,desc
+
+sort: preco   (esperado: 400 Invalid sort field)
+
+6b) FILTRO DINAMICO (Swagger nao tem campo para isso: use a barra do navegador ou o terminal)
+http://localhost:8080/api/board-games?durationMinutes.lte=45&weight.gte=2&sort=name,asc
+http://localhost:8080/api/board-games?name.like=cod
+http://localhost:8080/api/board-games?preco.lte=10   (esperado: 400 Invalid filter field: preco)
+Operadores: eq, ne, gt, gte, lt, lte, like.
+
+7) CRIAR A NOITE
+game-night-controller > POST /game-nights
+
+{"title":"Noite coop","scheduledAt":"2026-11-07T22:00:00Z","location":"Casa do Lucas"}
+
+8) JOGOS NA NOITE
+POST /game-nights/{nightId}/games/{gameId}
+
+nightId: 1
+gameId: 1
+
+nightId: 1
+gameId: 2
+
+9) MEMBROS NA NOITE
+POST /game-nights/{nightId}/members/{memberId}
+
+nightId: 1
+memberId: 1
+{"role":"HOST"}
+
+nightId: 1
+memberId: 2
+
+10) VER A NOITE
+GET /game-nights/{nightId}
+
+nightId: 1
+
+11) CONFIRMAR O DRAFT
+PUT /game-nights/{nightId}/draft
+
+nightId: 1
+
+Authorize > Logout e executar.
+Authorize com o token de novo e executar.
+
+12) PLACAR
+POST /game-nights/{nightId}/scores
+
+nightId: 1
+
+{"memberId":1,"boardGameId":1,"placement":1,"bonusPoints":2}
+
+{"memberId":2,"boardGameId":1,"placement":2}
+
+GET /game-nights/{nightId}/scores
+
+nightId: 1
+
+13) MUSICA
+POST /game-nights/{nightId}/music-room
+
+nightId: 1
+
+{"mood":"chill"}
+
+POST /tracks
+
+{"title":"Clair de Lune","artist":"Debussy","durationSeconds":300}
+
+POST /game-nights/{nightId}/queue
+
+nightId: 1
+
+{"trackId":1,"memberId":2}
+
+POST /game-nights/{nightId}/queue/{entryId}/votes
+
+nightId: 1
+entryId: 1
+
+{"type":"UP","memberId":1}
+
+PUT /game-nights/{nightId}/queue/{entryId}/playing
+
+nightId: 1
+entryId: 1
+
+14) CRUD DE TAG E MEMBRO (opcional)
+POST /tags
+{"slug":"solo","label":"Solo"}
+
+PUT /tags/{tagId}   tagId: 5
+{"slug":"solo","label":"Jogo solo"}
+
+DELETE /tags/{tagId}   (precisa de token)
+
+POST /members
+{"displayName":"Diego","email":"diego@pucpr.edu.br"}
+
+GET /members?sort=seasonPoints,desc      (ranking da temporada)
+
+15) ERRO DE VALIDACAO (422)
+POST /board-games
+{"name":""}
